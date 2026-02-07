@@ -1,341 +1,302 @@
-import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  ShieldCheck, 
-  Cpu, 
-  Users, 
-  Calendar, 
-  Target, 
-  Lightbulb, 
-  ArrowRight,
-  PlayCircle,
-  FileText,
-  MousePointer2,
-  Layout,
-  Globe,
-  Award,
-  ExternalLink,
-  MessageSquare,
-  Search,
-  Bell,
-  CheckCircle2,
-  Clock,
-  ChevronRight,
-  Smartphone
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cidadania Digital e Pensamento Computacional - AVA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-transition { transition: all 0.3s ease; }
+        .active-nav { background-color: #2563eb; color: white; shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2); }
+        .hide { display: none; }
+        .week-card-active { border-color: #2563eb; background-color: #eff6ff; ring: 1px inset #2563eb; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900">
 
-const App = () => {
-  const [currentWeek, setCurrentWeek] = useState(1);
-  const [activeView, setActiveView] = useState('dashboard'); // dashboard, library, classroom
-
-  const materiaisWeb = [
-    { id: 'video', type: 'Video', icon: <PlayCircle className="text-red-500" />, label: 'Vídeos', desc: 'Aulas e documentários', count: 12 },
-    { id: 'info', type: 'Infografico', icon: <Layout className="text-emerald-500" />, label: 'Infográficos', desc: 'Resumos visuais', count: 8 },
-    { id: 'design', type: 'Design', icon: <MousePointer2 className="text-purple-500" />, label: 'Figma/Canva', desc: 'Ambiente de criação', count: 5 },
-    { id: 'sim', type: 'Simulador', icon: <Cpu className="text-orange-500" />, label: 'Simuladores', desc: 'Laboratórios de PC', count: 4 },
-    { id: 'jam', type: 'Colaboracao', icon: <MessageSquare className="text-blue-500" />, label: 'Figjam', desc: 'Quadros colaborativos', count: 6 },
-    { id: 'read', type: 'Leitura', icon: <FileText className="text-slate-500" />, label: 'Leituras Digitais', desc: 'Artigos e E-books', count: 15 },
-  ];
-
-  const cursoData = [
-    { 
-      id: 1, 
-      titulo: "Diagnóstico", 
-      progresso: 100, 
-      status: 'concluido',
-      desc: "Avaliação inicial e mapeamento de riscos.",
-      conteudos: [
-        { tipo: 'jam', titulo: 'Quadro de Mapeamento Coletivo', link: '#' },
-        { tipo: 'read', titulo: 'Guia: O que é Cidadania Digital?', link: '#' }
-      ]
-    },
-    { 
-      id: 2, 
-      titulo: "Ética Digital", 
-      progresso: 45, 
-      status: 'em-curso',
-      desc: "Fake news, pegada digital e privacidade.",
-      conteudos: [
-        { tipo: 'video', titulo: 'Documentário: O Dilema das Redes', link: '#' },
-        { tipo: 'info', titulo: 'Infográfico: Como checar uma notícia', link: '#' }
-      ]
-    },
-    { id: 3, titulo: "Pensamento Computacional", progresso: 0, status: 'bloqueado', desc: "Lógica e algoritmos aplicados.", conteudos: [{ tipo: 'sim', titulo: 'Laboratório de Lógica 01', link: '#' }] },
-    { id: 4, titulo: "Aplicação Prática", progresso: 0, status: 'bloqueado', desc: "Resolvendo problemas reais.", conteudos: [] },
-    { id: 5, titulo: "Prototipagem", progresso: 0, status: 'bloqueado', desc: "Design da solução final.", conteudos: [{ tipo: 'design', titulo: 'Template Figma: App Social', link: '#' }] },
-    { id: 6, titulo: "Apresentação", progresso: 0, status: 'bloqueado', desc: "Pitch e feedback final.", conteudos: [] },
-  ];
-
-  const SidebarItem = ({ icon: Icon, label, viewId }) => (
-    <button 
-      onClick={() => setActiveView(viewId)}
-      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${activeView === viewId ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'text-slate-500 hover:bg-slate-50'}`}
-    >
-      <Icon size={20} />
-      <span className="font-semibold text-sm">{label}</span>
-    </button>
-  );
-
-  return (
-    <div className="min-h-screen bg-[#F8FAFC] flex font-sans text-slate-900">
-      
-      {/* SIDEBAR NAVIGATION */}
-      <aside className="w-72 bg-white border-r border-slate-200 hidden lg:flex flex-col p-6 sticky top-0 h-screen">
-        <div className="flex flex-col gap-1 mb-10 px-2">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="bg-blue-600 p-1.5 rounded-lg">
-              <Globe className="text-white w-5 h-5" />
-            </div>
-            <span className="font-black text-blue-600 text-xs uppercase tracking-widest">Projeto Educacional</span>
-          </div>
-          <h1 className="font-bold text-base leading-tight text-slate-800">
-            Cidadania Digital e <br/>Pensamento Computacional
-          </h1>
-        </div>
-
-        <nav className="flex-1 space-y-2">
-          <SidebarItem icon={Layout} label="Dashboard" viewId="dashboard" />
-          <SidebarItem icon={BookOpen} label="Minhas Aulas" viewId="classroom" />
-          <SidebarItem icon={FileText} label="Biblioteca Web" viewId="library" />
-          <SidebarItem icon={Users} label="Comunidade" viewId="community" />
-        </nav>
-
-        <div className="mt-auto p-4 bg-slate-50 rounded-2xl border border-slate-100">
-          <p className="text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-wider">Seu Progresso</p>
-          <div className="w-full bg-slate-200 h-2 rounded-full mb-2">
-            <div className="bg-emerald-500 h-2 rounded-full w-1/3"></div>
-          </div>
-          <p className="text-xs font-semibold text-slate-600">Semana 2 de 6</p>
-        </div>
-      </aside>
-
-      {/* MAIN CONTENT AREA */}
-      <div className="flex-1 flex flex-col min-w-0">
-        
-        {/* TOP BAR */}
-        <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-40">
-          <div className="flex items-center gap-4 flex-1">
-             <div className="lg:hidden bg-blue-600 p-1.5 rounded-lg mr-2">
-                <Globe className="text-white w-5 h-5" />
-             </div>
-             <div className="relative w-full max-w-md hidden md:block">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-                <input type="text" placeholder="Buscar materiais ou aulas..." className="w-full bg-slate-100 border-none rounded-lg py-2 pl-10 text-sm focus:ring-2 focus:ring-blue-500 transition" />
-             </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <button className="relative p-2 text-slate-500 hover:bg-slate-50 rounded-full transition">
-              <Bell size={20} />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-            </button>
-            <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-xs border border-blue-200">
-              JD
-            </div>
-          </div>
-        </header>
-
-        {/* PAGE CONTENT */}
-        <main className="p-8 max-w-6xl mx-auto w-full">
-          
-          {activeView === 'dashboard' && (
-            <div className="space-y-8 animate-in fade-in duration-500">
-              <div className="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-2xl">
-                <div className="relative z-10 max-w-2xl">
-                  <div className="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-sm">
-                    Curso Interdisciplinar
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-black mb-4 leading-tight">
-                    Cidadania Digital e <br/> Pensamento Computacional
-                  </h2>
-                  <p className="text-blue-100 mb-8 text-lg max-w-lg">
-                    Desenvolva competências para navegar no mundo contemporâneo com ética e lógica.
-                  </p>
-                  <button onClick={() => setActiveView('classroom')} className="bg-white text-blue-700 px-8 py-4 rounded-2xl font-bold flex items-center gap-2 hover:bg-blue-50 transition shadow-lg group">
-                    Continuar Semana 2 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                  </button>
+    <div class="min-h-screen flex">
+        <!-- SIDEBAR -->
+        <aside class="w-72 bg-white border-r border-slate-200 hidden lg:flex flex-col p-6 sticky top-0 h-screen">
+            <div class="flex flex-col gap-1 mb-10 px-2">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="bg-blue-600 p-1.5 rounded-lg text-white">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-black text-blue-600 text-[10px] uppercase tracking-widest">Projeto Educacional</span>
                 </div>
-                <Cpu className="absolute -right-10 -bottom-10 w-80 h-80 text-white/5 rotate-12" />
-              </div>
+                <h1 class="font-bold text-base leading-tight text-slate-800">
+                    Cidadania Digital e <br/>Pensamento Computacional
+                </h1>
+            </div>
 
-              {/* Status and Tools Summary */}
-              <div className="grid md:grid-cols-3 gap-6">
-                <div className="md:col-span-2 space-y-6">
-                  <h3 className="font-bold text-xl flex items-center gap-2">
-                    <Clock className="text-blue-600" /> Próximas Atividades
-                  </h3>
-                  <div className="space-y-3">
-                    {cursoData.filter(s => s.status !== 'bloqueado').map(semana => (
-                      <div key={semana.id} className="bg-white p-5 rounded-2xl border border-slate-200 flex items-center justify-between group hover:border-blue-300 transition cursor-pointer">
-                        <div className="flex items-center gap-4">
-                          <div className={`p-3 rounded-xl ${semana.status === 'concluido' ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-600'}`}>
-                            {semana.status === 'concluido' ? <CheckCircle2 size={24} /> : <Calendar size={24} />}
-                          </div>
-                          <div>
-                            <h4 className="font-bold group-hover:text-blue-600 transition text-slate-800">Semana {semana.id}: {semana.titulo}</h4>
-                            <p className="text-xs text-slate-500">{semana.desc}</p>
-                          </div>
+            <nav class="flex-1 space-y-2" id="main-nav">
+                <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl active-nav">
+                    <i data-lucide="layout" class="w-5 h-5"></i>
+                    <span class="font-semibold text-sm">Dashboard</span>
+                </button>
+                <button onclick="switchView('classroom')" id="nav-classroom" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-50">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span class="font-semibold text-sm">Minhas Aulas</span>
+                </button>
+                <button onclick="switchView('library')" id="nav-library" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-50">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                    <span class="font-semibold text-sm">Biblioteca Web</span>
+                </button>
+            </nav>
+
+            <div class="mt-auto p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-wider">Seu Progresso</p>
+                <div class="w-full bg-slate-200 h-2 rounded-full mb-2">
+                    <div class="bg-emerald-500 h-2 rounded-full w-1/3"></div>
+                </div>
+                <p class="text-xs font-semibold text-slate-600">Semana 2 de 6</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- TOP BAR -->
+            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-40">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="relative w-full max-w-md hidden md:block">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+                        <input type="text" placeholder="Buscar materiais..." class="w-full bg-slate-100 border-none rounded-lg py-2 pl-10 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-slate-500 hover:bg-slate-50 rounded-full">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <div class="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-xs border border-blue-200">JD</div>
+                </div>
+            </header>
+
+            <main class="p-8 max-w-6xl mx-auto w-full">
+                
+                <!-- VIEW: DASHBOARD -->
+                <section id="view-dashboard" class="view-content space-y-8 animate-in">
+                    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-2xl">
+                        <div class="relative z-10 max-w-2xl">
+                            <div class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-sm">Curso Interdisciplinar</div>
+                            <h2 class="text-3xl md:text-4xl font-black mb-4 leading-tight">Cidadania Digital e <br/> Pensamento Computacional</h2>
+                            <p class="text-blue-100 mb-8 text-lg max-w-lg">Desenvolva competências para navegar no mundo contemporâneo com ética e lógica.</p>
+                            <button onclick="switchView('classroom')" class="bg-white text-blue-700 px-8 py-4 rounded-2xl font-bold flex items-center gap-2 hover:bg-blue-50 transition shadow-lg group">
+                                Continuar Semana 2 <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
                         </div>
-                        <div className="text-right flex flex-col items-end gap-1">
-                          <span className="text-sm font-bold text-slate-700">{semana.progresso}%</span>
-                          <div className="w-24 bg-slate-100 h-1.5 rounded-full">
-                            <div className={`h-1.5 rounded-full ${semana.status === 'concluido' ? 'bg-emerald-500' : 'bg-blue-500'}`} style={{width: `${semana.progresso}%`}}></div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-6">
-                  <h3 className="font-bold text-xl">Destaques Web</h3>
-                  <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-3 bg-purple-50 rounded-bl-2xl text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-                      <MousePointer2 size={18} />
+                        <i data-lucide="cpu" class="absolute -right-10 -bottom-10 w-80 h-80 text-white/5 rotate-12"></i>
                     </div>
-                    <h4 className="font-bold mb-2">Laboratório Figma</h4>
-                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">Acesse o template do seu protótipo final de impacto social.</p>
-                    <button className="w-full py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition">ABRIR EDITOR</button>
-                  </div>
-                  <div className="bg-amber-50 p-6 rounded-2xl border border-amber-100 border-dashed">
-                    <h4 className="font-bold text-amber-900 text-sm flex items-center gap-2 mb-2">
-                      <Lightbulb className="w-4 h-4 text-amber-600" /> Desafio Ético
-                    </h4>
-                    <p className="text-xs text-amber-800/80 italic leading-relaxed">"Como o algoritmo de recomendação afeta a sua percepção da verdade?"</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
 
-          {activeView === 'library' && (
-            <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h2 className="text-3xl font-bold mb-1">Biblioteca de Materiais Web</h2>
-                  <p className="text-slate-500">Recursos digitais do projeto Cidadania Digital.</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                {materiaisWeb.map(mat => (
-                  <button key={mat.id} className="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-lg transition group text-center">
-                    <div className="mx-auto w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                      {mat.icon}
-                    </div>
-                    <p className="font-bold text-xs mb-1">{mat.label}</p>
-                    <p className="text-[10px] text-slate-400 font-medium">{mat.count} itens</p>
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-8 mt-12">
-                <div className="space-y-4">
-                  <h3 className="font-bold text-lg border-b border-slate-200 pb-2">Leituras Digitais Recomendadas</h3>
-                  {[1, 2, 3].map(i => (
-                    <div key={i} className="flex gap-4 p-4 hover:bg-white rounded-2xl border border-transparent hover:border-slate-100 transition cursor-pointer group">
-                      <div className="w-12 h-16 bg-slate-100 rounded-lg flex items-center justify-center group-hover:bg-blue-50 transition">
-                        <FileText className="text-slate-400 group-hover:text-blue-500" size={20} />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-sm text-slate-800">Fundamentos do Pensamento Computacional #{i}</h4>
-                        <p className="text-xs text-slate-500 mt-1">Material Complementar • PDF</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="space-y-4">
-                  <h3 className="font-bold text-lg border-b border-slate-200 pb-2">Simuladores e Jogos</h3>
-                  <div className="bg-white border border-slate-200 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-md transition">
-                    <div className="aspect-video bg-blue-50 flex items-center justify-center relative group">
-                      <Cpu size={48} className="text-blue-200 group-hover:scale-110 transition-transform" />
-                      <div className="absolute inset-0 bg-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    </div>
-                    <div className="p-6 text-center">
-                      <h4 className="font-bold text-sm mb-3">Simulador: Dilemas Éticos no Espaço Digital</h4>
-                      <button className="w-full py-3 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-100">INICIAR ATIVIDADE</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activeView === 'classroom' && (
-            <div className="space-y-8 animate-in slide-in-from-left-4 duration-500">
-               <div className="flex items-center gap-4 text-xs font-bold text-slate-400 uppercase tracking-widest">
-                  <span>Plataforma AVA</span>
-                  <ChevronRight size={14} />
-                  <span className="text-blue-600">Sala de Aula Virtual</span>
-               </div>
-
-               <div className="grid lg:grid-cols-4 gap-8">
-                  <div className="lg:col-span-1 space-y-3">
-                    <p className="text-[10px] font-black text-slate-400 mb-2 px-1">MÓDULOS DO CURSO</p>
-                    {cursoData.map(semana => (
-                      <div 
-                        key={semana.id} 
-                        onClick={() => semana.status !== 'bloqueado' && setCurrentWeek(semana.id)}
-                        className={`p-4 rounded-2xl border transition cursor-pointer relative overflow-hidden ${currentWeek === semana.id ? 'bg-white border-blue-500 shadow-md ring-1 ring-blue-500' : semana.status === 'bloqueado' ? 'bg-slate-50 border-slate-100 opacity-60 cursor-not-allowed' : 'bg-white border-slate-200 hover:border-blue-200'}`}
-                      >
-                        <div className="flex justify-between items-center mb-1">
-                           <span className={`text-[10px] font-black uppercase ${currentWeek === semana.id ? 'text-blue-600' : 'text-slate-400'}`}>Semana {semana.id}</span>
-                           {semana.status === 'concluido' && <CheckCircle2 size={14} className="text-emerald-500" />}
-                        </div>
-                        <h4 className={`text-sm font-bold ${currentWeek === semana.id ? 'text-slate-900' : 'text-slate-600'}`}>{semana.titulo}</h4>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="lg:col-span-3 space-y-6">
-                    <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border border-slate-200 shadow-sm">
-                      <div className="flex items-center gap-2 text-blue-600 mb-2">
-                        <Calendar size={18} />
-                        <span className="font-bold text-sm">Cronograma Semanal</span>
-                      </div>
-                      <h2 className="text-3xl font-black text-slate-800 mb-4">Semana {currentWeek}: {cursoData[currentWeek-1].titulo}</h2>
-                      <p className="text-slate-600 mb-10 text-lg leading-relaxed">{cursoData[currentWeek-1].desc}</p>
-                      
-                      <div className="space-y-6">
-                        <h4 className="font-bold text-xs text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">Conteúdos Disponíveis</h4>
-                        <div className="grid sm:grid-cols-2 gap-4">
-                          {cursoData[currentWeek-1].conteudos.length > 0 ? (
-                            cursoData[currentWeek-1].conteudos.map((cont, idx) => (
-                              <div key={idx} className="flex items-center gap-4 p-5 border border-slate-100 rounded-2xl bg-slate-50/50 hover:bg-white hover:shadow-lg hover:border-blue-100 transition cursor-pointer group">
-                                <div className="p-3 bg-white rounded-xl shadow-sm group-hover:scale-110 transition">
-                                  {materiaisWeb.find(m => m.id === cont.tipo)?.icon}
-                                </div>
-                                <div className="flex-1">
-                                  <h5 className="text-sm font-bold text-slate-800 truncate">{cont.titulo}</h5>
-                                  <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">{materiaisWeb.find(m => m.id === cont.tipo)?.label}</p>
-                                </div>
-                                <ArrowRight size={16} className="text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1 transition" />
-                              </div>
-                            ))
-                          ) : (
-                            <div className="col-span-2 py-16 text-center border-2 border-dashed border-slate-200 rounded-[2rem] bg-slate-50/30">
-                               <p className="text-slate-400 text-sm font-medium italic">Materiais sendo preparados pela coordenação do projeto.</p>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 space-y-6">
+                            <h3 class="font-bold text-xl flex items-center gap-2 text-slate-800">
+                                <i data-lucide="clock" class="text-blue-600"></i> Próximas Atividades
+                            </h3>
+                            <div id="timeline-list" class="space-y-3">
+                                <!-- JS Injects here -->
                             </div>
-                          )}
                         </div>
-                      </div>
-
-                      <div className="mt-12 p-8 bg-blue-600 rounded-[2rem] text-white flex flex-col md:flex-row justify-between items-center gap-6 shadow-xl shadow-blue-100">
-                         <div>
-                            <h4 className="text-xl font-bold mb-1">Status da Atividade</h4>
-                            <p className="text-blue-100 text-sm opacity-90">O envio do mapa de riscos da primeira semana está aberto.</p>
-                         </div>
-                         <button className="w-full md:w-auto px-8 py-3 bg-white text-blue-600 rounded-xl text-sm font-black hover:bg-blue-50 transition shadow-lg">ENVIAR TAREFA</button>
-                      </div>
+                        <div class="space-y-6">
+                            <h3 class="font-bold text-xl">Destaques Web</h3>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm group">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold">Laboratório Figma</h4>
+                                    <i data-lucide="mouse-pointer-2" class="text-purple-500"></i>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-4">Acesse o template para o protótipo da Semana 5.</p>
+                                <button class="w-full py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition">ABRIR EDITOR</button>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-               </div>
-            </div>
-          )}
+                </section>
 
-        </main>
-      </div>
+                <!-- VIEW: CLASSROOM -->
+                <section id="view-classroom" class="view-content hide space-y-8">
+                    <div class="flex items-center gap-4 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                        <span>Plataforma AVA</span> <i data-lucide="chevron-right" class="w-3 h-3"></i> <span class="text-blue-600">Sala de Aula Virtual</span>
+                    </div>
+
+                    <div class="grid lg:grid-cols-4 gap-8">
+                        <div class="lg:col-span-1 space-y-3" id="week-selector">
+                            <!-- JS Injects weeks here -->
+                        </div>
+                        <div class="lg:col-span-3">
+                            <div id="week-detail-card" class="bg-white p-8 md:p-10 rounded-[2.5rem] border border-slate-200 shadow-sm">
+                                <!-- JS Injects details here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: LIBRARY -->
+                <section id="view-library" class="view-content hide space-y-8">
+                    <h2 class="text-3xl font-bold mb-1">Biblioteca de Materiais Web</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="materials-grid">
+                        <!-- JS Injects here -->
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mt-12">
+                        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-lg mb-4 border-b pb-2">Simuladores e Jogos</h3>
+                            <div class="aspect-video bg-blue-50 rounded-2xl flex items-center justify-center mb-4">
+                                <i data-lucide="cpu" class="w-16 h-16 text-blue-200"></i>
+                            </div>
+                            <button class="w-full py-3 bg-blue-600 text-white rounded-xl font-bold">INICIAR SIMULADOR ÉTICO</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-lg mb-4 border-b pb-2">Figjam Colaborativo</h3>
+                            <div class="space-y-3">
+                                <div class="p-4 bg-slate-50 rounded-xl flex items-center gap-3">
+                                    <i data-lucide="message-square" class="text-blue-500"></i>
+                                    <span class="text-sm font-medium">Quadro de Diagnóstico Turma A</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl flex items-center gap-3">
+                                    <i data-lucide="message-square" class="text-blue-500"></i>
+                                    <span class="text-sm font-medium">Brainstorming de Prototipagem</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
     </div>
-  );
-};
 
-export default App;
+    <script>
+        // Dados do Curso
+        const cursoData = [
+            { id: 1, titulo: "Diagnóstico", desc: "Avaliação inicial de competências e mapeamento de riscos digitais.", progresso: 100, status: 'concluido', materiais: [{t: 'Figjam', n: 'Quadro de Mapeamento'}, {t: 'Leitura', n: 'Manual de Cidadania'}] },
+            { id: 2, titulo: "Ética Digital", desc: "Debates sobre fake news, pegada digital e algoritmos de recomendação.", progresso: 45, status: 'em-curso', materiais: [{t: 'Video', n: 'O Dilema das Redes'}, {t: 'Infográfico', n: 'Guia Anti-Fake News'}] },
+            { id: 3, titulo: "Pensamento Computacional", desc: "Abstração, Decomposição e Algoritmos aplicados a problemas sociais.", progresso: 0, status: 'bloqueado', materiais: [{t: 'Simulador', n: 'Laboratório de Lógica'}] },
+            { id: 4, titulo: "Aplicação Prática", desc: "Transformando ideias em estratégias de impacto social real.", progresso: 0, status: 'bloqueado', materiais: [] },
+            { id: 5, titulo: "Prototipagem", desc: "Desenvolvimento visual no Figma e Canva para a solução final.", progresso: 0, status: 'bloqueado', materiais: [{t: 'Figma', n: 'Template de Interface'}] },
+            { id: 6, titulo: "Apresentação", desc: "Pitch final e compartilhamento do produto digital com a rede.", progresso: 0, status: 'bloqueado', materiais: [] }
+        ];
+
+        const materiaisConfig = [
+            { id: 'video', icon: 'play-circle', color: 'text-red-500', label: 'Vídeos' },
+            { id: 'info', icon: 'layout', color: 'text-emerald-500', label: 'Infográficos' },
+            { id: 'design', icon: 'mouse-pointer-2', color: 'text-purple-500', label: 'Figma/Canva' },
+            { id: 'sim', icon: 'cpu', color: 'text-orange-500', label: 'Simuladores' },
+            { id: 'jam', icon: 'message-square', color: 'text-blue-500', label: 'Figjam' },
+            { id: 'read', icon: 'file-text', color: 'text-slate-500', label: 'Leituras' }
+        ];
+
+        let currentWeekId = 2;
+
+        // Gerenciamento de Visão (Tabs)
+        function switchView(view) {
+            document.querySelectorAll('.view-content').forEach(v => v.classList.add('hide'));
+            document.getElementById(`view-${view}`).classList.remove('hide');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('active-nav');
+                b.classList.add('text-slate-500', 'hover:bg-slate-50');
+            });
+            const activeBtn = document.getElementById(`nav-${view}`);
+            activeBtn.classList.add('active-nav');
+            activeBtn.classList.remove('text-slate-500', 'hover:bg-slate-50');
+        }
+
+        // Renderizar Dashboard Timeline
+        function renderDashboard() {
+            const list = document.getElementById('timeline-list');
+            list.innerHTML = cursoData.filter(s => s.status !== 'bloqueado').map(s => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 flex items-center justify-between group hover:border-blue-300 transition cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 rounded-xl ${s.status === 'concluido' ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-600'}">
+                            <i data-lucide="${s.status === 'concluido' ? 'check-circle-2' : 'calendar'}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Semana ${s.id}: ${s.titulo}</h4>
+                            <p class="text-xs text-slate-500">${s.desc}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-sm font-bold text-slate-700">${s.progresso}%</span>
+                        <div class="w-24 bg-slate-100 h-1.5 rounded-full mt-1">
+                            <div class="h-1.5 rounded-full ${s.status === 'concluido' ? 'bg-emerald-500' : 'bg-blue-500'}" style="width: ${s.progresso}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Renderizar Biblioteca
+        function renderLibrary() {
+            const grid = document.getElementById('materials-grid');
+            grid.innerHTML = materiaisConfig.map(m => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500 transition text-center cursor-pointer group">
+                    <div class="mx-auto w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                        <i data-lucide="${m.icon}" class="${m.color}"></i>
+                    </div>
+                    <p class="font-bold text-xs">${m.label}</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Renderizar Semana Selecionada
+        function selectWeek(id) {
+            currentWeekId = id;
+            renderClassroom();
+        }
+
+        function renderClassroom() {
+            const weekList = document.getElementById('week-selector');
+            weekList.innerHTML = `<p class="text-[10px] font-black text-slate-400 mb-2 px-1">MÓDULOS DO CURSO</p>` + 
+                cursoData.map(s => `
+                <div onclick="${s.status !== 'bloqueado' ? `selectWeek(${s.id})` : ''}" 
+                     class="p-4 rounded-2xl border transition cursor-pointer relative ${currentWeekId === s.id ? 'bg-white border-blue-500 shadow-md ring-1 ring-blue-500' : s.status === 'bloqueado' ? 'bg-slate-50 border-slate-100 opacity-60 cursor-not-allowed' : 'bg-white border-slate-200'}">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[10px] font-black uppercase ${currentWeekId === s.id ? 'text-blue-600' : 'text-slate-400'}">Semana ${s.id}</span>
+                        ${s.status === 'concluido' ? '<i data-lucide="check-circle-2" class="text-emerald-500 w-3 h-3"></i>' : ''}
+                    </div>
+                    <h4 class="text-sm font-bold">${s.titulo}</h4>
+                </div>
+            `).join('');
+
+            const week = cursoData[currentWeekId - 1];
+            const detail = document.getElementById('week-detail-card');
+            detail.innerHTML = `
+                <div class="flex items-center gap-2 text-blue-600 mb-2">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    <span class="font-bold text-sm">Cronograma Semanal</span>
+                </div>
+                <h2 class="text-3xl font-black text-slate-800 mb-4">Semana ${week.id}: ${week.titulo}</h2>
+                <p class="text-slate-600 mb-10 text-lg leading-relaxed">${week.desc}</p>
+                <div class="space-y-6">
+                    <h4 class="font-bold text-xs text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">Materiais Web Disponíveis</h4>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        ${week.materiais.length ? week.materiais.map(m => `
+                            <div class="flex items-center gap-4 p-5 border border-slate-100 rounded-2xl bg-slate-50/50 hover:bg-white hover:shadow-lg transition cursor-pointer group">
+                                <div class="p-3 bg-white rounded-xl shadow-sm"><i data-lucide="file-text" class="text-blue-600 w-5 h-5"></i></div>
+                                <div><h5 class="text-sm font-bold text-slate-800">${m.n}</h5><p class="text-[10px] text-slate-400 font-bold uppercase">${m.t}</p></div>
+                            </div>
+                        `).join('') : '<p class="text-slate-400 italic text-sm">Conteúdo em breve.</p>'}
+                    </div>
+                </div>
+                <div class="mt-12 p-8 bg-blue-600 rounded-[2rem] text-white flex flex-col md:flex-row justify-between items-center gap-6 shadow-xl shadow-blue-100">
+                    <div><h4 class="text-xl font-bold mb-1">Status da Atividade</h4><p class="text-blue-100 text-sm">O envio desta etapa está disponível.</p></div>
+                    <button class="px-8 py-3 bg-white text-blue-600 rounded-xl font-black hover:bg-blue-50 transition">ENVIAR TAREFA</button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Inicialização
+        window.onload = () => {
+            lucide.createIcons();
+            renderDashboard();
+            renderLibrary();
+            renderClassroom();
+        };
+    </script>
+</body>
+</html>
